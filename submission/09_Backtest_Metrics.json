@@ -1,0 +1,143 @@
+{
+ "n_gold": 62,
+ "n_tool_in_window": 62,
+ "matched": 62,
+ "missing_entries": 0,
+ "extra_entries": 0,
+ "accuracy": 0.9354838709677419,
+ "confusion": {
+  "High": {
+   "High": 3,
+   "Medium": 0,
+   "Low": 0,
+   "Ignore": 0
+  },
+  "Medium": {
+   "High": 0,
+   "Medium": 13,
+   "Low": 0,
+   "Ignore": 0
+  },
+  "Low": {
+   "High": 0,
+   "Medium": 0,
+   "Low": 8,
+   "Ignore": 4
+  },
+  "Ignore": {
+   "High": 0,
+   "Medium": 0,
+   "Low": 0,
+   "Ignore": 34
+  }
+ },
+ "per_class": {
+  "High": {
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "Medium": {
+   "tp": 13,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  }
+ },
+ "actionable": {
+  "gold_actionable": 16,
+  "triage_recall": 1.0,
+  "strict_recall": 1.0,
+  "tool_actionable": 16,
+  "actionable_precision": 1.0
+ },
+ "high_recall": 1.0,
+ "high_precision": 1.0,
+ "severe_misses": 0,
+ "false_alarms": 0,
+ "misses": [
+  {
+   "date": "2026-10-08",
+   "source": "SFC",
+   "title": "Joint Statement on Financial Statements with Disclaimer of Opinion solely relating to Going Concern",
+   "gold": "Low",
+   "tool": "Ignore",
+   "score": 0,
+   "signals": []
+  },
+  {
+   "date": "2026-10-12",
+   "source": "SFC",
+   "title": "SFC proceeds to strengthen targeted tools to tackle IPO-related and other corporate misconduct",
+   "gold": "Low",
+   "tool": "Ignore",
+   "score": 0,
+   "signals": []
+  },
+  {
+   "date": "2026-11-16",
+   "source": "IA",
+   "title": "Insurance Authority grants new authorization to the Hong Kong Shipowners Mutual Assurance Association Limited",
+   "gold": "Low",
+   "tool": "Ignore",
+   "score": 0,
+   "signals": []
+  },
+  {
+   "date": "2026-12-08",
+   "source": "IA",
+   "title": "Insurance Authority publishes report of a thematic study on mental health and insurance in Hong Kong",
+   "gold": "Low",
+   "tool": "Ignore",
+   "score": 0,
+   "signals": []
+  }
+ ],
+ "by_source": {
+  "MPFA": {
+   "n": 15,
+   "exact": 15,
+   "gold_high": 2,
+   "gold_medium": 3,
+   "gold_low": 0,
+   "gold_ignore": 10,
+   "tool_high_correct": 2,
+   "tool_medium_correct": 3
+  },
+  "SFC": {
+   "n": 16,
+   "exact": 14,
+   "gold_high": 0,
+   "gold_medium": 6,
+   "gold_low": 5,
+   "gold_ignore": 5,
+   "tool_high_correct": 0,
+   "tool_medium_correct": 6
+  },
+  "IA": {
+   "n": 14,
+   "exact": 12,
+   "gold_high": 1,
+   "gold_medium": 3,
+   "gold_low": 4,
+   "gold_ignore": 6,
+   "tool_high_correct": 1,
+   "tool_medium_correct": 3
+  },
+  "AMCM": {
+   "n": 17,
+   "exact": 17,
+   "gold_high": 0,
+   "gold_medium": 1,
+   "gold_low": 3,
+   "gold_ignore": 13,
+   "tool_high_correct": 0,
+   "tool_medium_correct": 1
+  }
+ }
+}

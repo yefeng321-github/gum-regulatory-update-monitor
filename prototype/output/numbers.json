@@ -1,0 +1,87 @@
+{
+ "generated_at": "2026-12-22 15:31:18",
+ "basis": {
+  "window": "2026-09-23 to 2026-12-22 (90 days)",
+  "sources": 4,
+  "items_fetched": 829,
+  "items_in_window": 62,
+  "unique_in_window": 61,
+  "duplicates_merged": 1,
+  "relevant": 23,
+  "ignored": 38,
+  "counts": {
+   "High": 3,
+   "Medium": 12,
+   "Low": 8,
+   "Ignore": 38
+  }
+ },
+ "manual_today": {
+  "sources_per_week": 4,
+  "minutes_per_source_visit": 15,
+  "extra_reading_minutes_per_week": 20,
+  "deep_read_every_other_week_minutes": 35,
+  "weekly_minutes": 97.5,
+  "weekly_hours": 1.62,
+  "monthly_hours": 7.04,
+  "note": "Assumption A1: 4 sites x 15 min every Monday + 20 min follow-up reading + a 35-minute deep read every second week."
+ },
+ "proposed_tool": {
+  "check_frequency": "daily 08:30 HK automated run; 15 min triage Mon/Wed/Fri; 30 min detail review (High + Medium) weekly",
+  "minutes_per_week": 75,
+  "weekly_hours": 1.25,
+  "monthly_hours": 5.42,
+  "breakdown": {
+   "triage_3x15": 45,
+   "detail_review": 30
+  }
+ },
+ "saving": {
+  "weekly_minutes_saved": 22.5,
+  "weekly_pct": 23.1,
+  "monthly_hours_saved": 1.62,
+  "annual_hours_saved": 19.5,
+  "annual_working_days_saved_8h": 2.4
+ },
+ "sensitivity": {
+  "conservative": {
+   "label": "Longest manual baseline (20 min/site, extra 25, deep read 45 = 150 min/week); tool effort held at the base 75 min/week",
+   "manual_weekly_min": 150,
+   "tool_weekly_min": 75,
+   "weekly_minutes_saved": 75,
+   "weekly_pct": 50.0,
+   "annual_hours_saved": 65.0
+  },
+  "base": {
+   "manual_weekly_min": 97.5,
+   "tool_weekly_min": 75,
+   "weekly_minutes_saved": 22.5,
+   "weekly_pct": 23.1,
+   "annual_hours_saved": 19.5
+  },
+  "optimistic": {
+   "label": "Shortest manual baseline (10 min/site, extra 10, deep read 20 = 60 min/week); tool effort 45 min/week",
+   "manual_weekly_min": 60,
+   "tool_weekly_min": 45,
+   "weekly_minutes_saved": 15,
+   "weekly_pct": 25.0,
+   "annual_hours_saved": 13.0
+  }
+ },
+ "direct_check": {
+  "manual_read_90_days_assumption": "4 sources x 15 min = 60 min per week; 90 days = 12.86 weeks",
+  "manual_read_90_days_minutes": 772,
+  "tool_run": "one command, ~30 s wall-clock (4 sources, parallel); human triage 15-30 min",
+  "items_tool_surfaced": 61,
+  "items_needing_attention": 15,
+  "items_auto_ignored": 38,
+  "reduction_read_volume_pct": 24.6
+ },
+ "setup": {
+  "build_days": "~5 person-days (PRD, prototype, backtest, docs)",
+  "maintain_days_per_month": "0.5-1",
+  "payback_months": 3.1,
+  "payback_note": "5 person-days build / 1.62 monthly hours saved = ~3.1 months (base case, one reviewer); ~1.0 month if three staff share the digest.",
+  "payback_months_3_reviewers": 1.0
+ }
+}

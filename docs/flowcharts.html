@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>GUM Regulatory Update Monitor — Flowcharts (current vs proposed)</title>
+<style>
+:root{--ink:#0f172a;--mute:#64748b;--line:#cbd5e1;--ok:#067647;--okbg:#ecfdf3;--amber:#b54708;--amberbg:#fffaeb;--red:#b42318;--redbg:#fef3f2;--blue:#1d4ed8;--bluebg:#eff6ff}
+*{box-sizing:border-box}
+body{margin:0;font:11px/1.38 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff}
+.page{width:1140px;margin:0 auto;padding:12px 6px 14px}
+.head h1{font-size:19px;margin:0 0 1px;letter-spacing:-.01em}
+.head .sub{color:var(--mute);font-size:10.5px;margin-bottom:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.col h2{font-size:12.5px;margin:0 0 5px;display:flex;align-items:center;gap:8px}
+.tag{font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:1px 7px;font-weight:700}
+.tag.asis{background:var(--amberbg);color:var(--amber);border:1px solid #fede89}
+.tag.tobe{background:var(--bluebg);color:var(--blue);border:1px solid #bfdbfe}
+.card{border:1px solid var(--line);border-radius:10px;padding:9px 9px 7px;background:#fff}
+.legend{display:flex;gap:10px;font-size:9.4px;color:var(--mute);margin:0 0 6px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
+.node{border:1px solid var(--line);border-radius:7px;padding:5px 8px;background:#fff;font-size:10.6px;position:relative}
+.node b{display:block;font-size:11px;margin-bottom:0}
+.node small{color:var(--mute);font-size:9.4px;display:block;line-height:1.28}
+.node.human{border-color:#7c3aed;background:#f7f0ff;box-shadow:0 0 0 2px rgba(124,58,237,.08)}
+.node.manual-step{border-color:#f59e0b;background:#fffaf0}
+.node.sys{border-color:#2563eb;background:#f2f7ff}
+.node.ok{border-color:#34a853;background:#f0fdf4}
+.node.warn{border-color:#b42318;background:#fef3f2}
+.node.diamond{text-align:center;border-color:#0d9488;background:#f0fdfa}
+.arrow{text-align:center;color:#64748b;font-size:11px;line-height:1;padding:1px 0}
+.arrow i{font-style:normal}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.note{font-size:9.4px;color:var(--mute);margin:5px 0 0}
+.pill{display:inline-block;font-size:10px;border-radius:999px;padding:0 7px;border:1px solid var(--line);color:#334155;background:#f8fafc}
+.breaker{margin:7px 0 5px;border-top:1px dashed var(--line);color:var(--mute);font-size:9.4px;text-align:center;padding-top:4px}
+.mermaid-src{display:none;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px;color:#475569;background:#f8fafc;border:1px dashed var(--line);border-radius:8px;padding:8px 10px;white-space:pre-wrap;margin-top:12px}
+.foot{color:var(--mute);font-size:10.5px;margin-top:12px}
+</style></head>
+<body>
+<div class="page">
+  <div class="head">
+    <h1>Regulatory Update Monitor — Flowcharts</h1>
+    <div class="sub">GUM · Department of Efficiency · Current process (inferred) vs Proposed process · v0.2, 22 Dec 2026 · purple = human check · blue = system step</div>
+  </div>
+
+  <div class="cols">
+    <!-- ================= CURRENT ================= -->
+    <div class="col">
+      <h2><span class="tag asis">Current</span> How a regulatory update is handled today <span class="pill">inferred · no tool</span></h2>
+      <div class="legend">
+        <span><i class="sw" style="background:#fffaf0;border-color:#f59e0b"></i>manual step</span>
+        <span><i class="sw" style="background:#f7f0ff;border-color:#7c3aed"></i>decision by a person</span>
+        <span><i class="sw" style="background:#fef3f2;border-color:#b42318"></i>failure mode</span>
+      </div>
+      <div class="card">
+        <div class="node manual-step"><b>1 · Trigger</b><small>Monday (if someone remembers), a client question, or a forwarded link from a colleague</small></div>
+        <div class="arrow"><i>↓</i></div>
+        <div class="node manual-step"><b>2 · Open each regulator site</b><small>IA · MPFA · SFC · AMCM — 4 sites, 4 different layouts, 4 different release cadences</small></div>
+        <div class="arrow"><i>↓</i></div>
+        <div class="node manual-step"><b>3 · Skim the lists</b><small>Scan headlines; open items that “look relevant”; read (or partially read) the page</small></div>
+        <div class="arrow"><i>↓</i></div>
+        <div class="node human"><b>4 · Decide: does it matter to GUM?</b><small>Personal judgement — no checklist, no scoring, no record of the decision</small></div>
+        <div class="arrow"><i>↓</i></div>
+        <div class="row">
+          <div class="node human"><b>5a · Forward by email / Teams</b><small>To consultants or compliance; link + short note</small></div>
+          <div class="node warn"><b>5b · Done nothing</b><small>Low signal or “I’ll check later”</small></div>
+        </div>
+        <div class="arrow"><i>↓</i></div>
+        <div class="node human"><b>6 · Whoever was told acts</b><small>Consultant advises a client; compliance updates an internal note</small></div>
+        <div class="breaker">Failure modes along the way</div>
+        <div class="row">
+          <div class="node warn"><b>Missed update</b><small>Nobody checked that week; item sits on a page nobody visited</small></div>
+          <div class="node warn"><b>Late notice</b><small>A client asks first; the answer is reactive instead of proactive</small></div>
+        </div>
+      </div>
+      <p class="note">Time: ≈ 97.5 min/week (assumption A1: 15 min per site + 20 min follow-up + 35-min deep read every second week). The pipeline is linear and memory-dependent — coverage is as good as the person’s calendar.</p>
+    </div>
+
+    <!-- ================= PROPOSED ================= -->
+    <div class="col">
+      <h2><span class="tag tobe">Proposed</span> How the tool collects, filters, summarises, rates and alerts <span class="pill">v0.2 prototype</span></h2>
+      <div class="legend">
+        <span><i class="sw" style="background:#f2f7ff;border-color:#2563eb"></i>system step</span>
+        <span><i class="sw" style="background:#f7f0ff;border-color:#7c3aed"></i>human step / check</span>
+        <span><i class="sw" style="background:#f0fdf4;border-color:#34a853"></i>delivered alert</span>
+      </div>
+      <div class="card">
+        <div class="node sys"><b>1 · Collect — daily 08:30 HK</b><small>4 adapters in parallel: MPFA JSON API · SFC 3 RSS + policy table · IA RSS · AMCM cms/news API (~30 s)</small></div>
+        <div class="arrow"><i>↓</i></div>
+        <div class="node sys"><b>Source healthy?</b><small>status ok / partial / failed recorded in stats.source_health</small></div>
+        <div class="arrow"><i>↓ yes</i></div>
+        <div class="node sys"><b>2 · Filter to window &amp; de-duplicate</b><small>90-day window; merge the same headline across sources (e.g. joint HKMA/SFC/IA/MPFA notice)</small></div>
+        <div class="arrow"><i>↓</i></div>
+        <div class="node sys"><b>3 · Classify (rules-first)</b><small>score from signal groups on the title → Impact High / Medium / Low / Ignore + business line + reason + signals</small></div>
+        <div class="arrow"><i>↓</i></div>
+        <div class="node sys"><b>4 · Summarise</b><small>Plain-English meaning + implication + one action; Chinese AMCM titles glossed via term map</small></div>
+        <div class="arrow"><i>↓</i></div>
+        <div class="node sys"><b>5 · Build digest</b><small>High at top → Medium → Low; Ignored collapsed; audit fields rules_version / run_at on every item</small></div>
+        <div class="arrow"><i>↓</i></div>
+        <div class="node human"><b>6 · Human check — reviewer reads High + Medium</b><small>30 min weekly: confirms labels, demotes if needed, opens the official link before any client use · Low optional</small></div>
+        <div class="arrow"><i>↓</i></div>
+        <div class="node sys"><b>High or Medium?</b><small>route by impact level</small></div>
+        <div class="arrow"><i>↓</i></div>
+        <div class="row3">
+          <div class="node sys ok"><b>High → act this week</b><small>Digest email + Teams to consultants, compliance, management; within 1 h of the run</small></div>
+          <div class="node sys"><b>Medium → read soon</b><small>Monday 09:00 digest + Teams; read before next client conversation</small></div>
+          <div class="node sys"><b>Low / Ignore</b><small>Low = awareness in digest; Ignore = collapsed list, never pushed</small></div>
+        </div>
+        <div class="breaker">Failure path</div>
+        <div class="row">
+          <div class="node warn"><b>Source failed → warning, not silence</b><small>Red banner in digest names the source + error; manual-check link shown; owner alerted on Teams; nothing reported as 0 items</small></div>
+          <div class="node human"><b>Feedback loop</b><small>Reviewer demotions / misses become the next rules version; backtest rerun before release</small></div>
+        </div>
+      </div>
+      <p class="note">Time: ≈ 75 min/week (15 min triage Mon/Wed/Fri + 30 min detail review of High + Medium). The machine does the scanning and first-pass sorting; a person stays accountable for what reaches a client.</p>
+    </div>
+  </div>
+
+  <div class="mermaid-src" aria-label="Mermaid source"><b>Mermaid source (in docs/flowcharts.mmd — editable)</b>
+flowchart TD
+  A[Trigger: Monday / client question / forwarded link] --> B[Open 4 regulator sites by hand]
+  B --> C[Skim lists and open items that look relevant]
+  C --> D{Does it matter to GUM?}
+  D -->|yes| E[Forward by email / Teams]
+  D -->|no| F[Done nothing — risk of missed update]
+  E --> G[Consultant advises client / compliance updates note]
+  H[Daily 08:30: 4 adapters in parallel] --> I{Source healthy?}
+  I -->|no| J[Source health warning + manual check link]
+  I -->|yes| K[Filter 90-day window + de-duplicate]
+  K --> L[Classify: rules-first score → High / Medium / Low / Ignore + line + reason]
+  L --> M[Summarise: meaning + implication + action]
+  M --> N[Build digest with audit fields]
+  N --> O[Human check: reviewer reads High + Medium]
+  O --> P{High or Medium?}
+  P -->|High| Q[Digest email + Teams within 1 h]
+  P -->|Medium| R[Monday 09:00 digest]
+  P -->|Low / Ignore| S[Awareness / collapsed list]
+  Q --> T[Reviewer feedback → next rules version]
+  R --> T</div>
+
+  <div class="foot">Built for the GUM AI PM take-home assignment · Flowchart source: <code>docs/flowcharts.mmd</code> · PRD: <code>01_PRD_Regulatory_Update_Monitor.pdf</code></div>
+</div>
+</body></html>

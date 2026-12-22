@@ -1,0 +1,25 @@
+flowchart TD
+  subgraph CURRENT["Current process (inferred)"]
+    A["Trigger: Monday / client question / forwarded link"] --> B["Open 4 regulator sites by hand"]
+    B --> C["Skim lists and open items that look relevant"]
+    C --> D{"Does it matter to GUM?"}
+    D -->|yes| E["Forward by email / Teams"]
+    D -->|no| F["Done nothing — risk of missed update"]
+    E --> G["Consultant advises client / compliance updates note"]
+  end
+
+  subgraph PROPOSED["Proposed process (v0.2 prototype)"]
+    H["Daily 08:30: 4 adapters in parallel (MPFA, SFC, IA, AMCM)"] --> I{"Source healthy?"}
+    I -->|no| J["Source health warning + manual check link"]
+    I -->|yes| K["Filter 90-day window + de-duplicate"]
+    K --> L["Classify: rules-first score → High / Medium / Low / Ignore + line + reason"]
+    L --> M["Summarise: meaning + implication + action"]
+    M --> N["Build digest with audit fields"]
+    N --> O["Human check: reviewer reads High + Medium (30 min weekly)"]
+    O --> P{"High or Medium?"}
+    P -->|High| Q["Digest email + Teams within 1 h"]
+    P -->|Medium| R["Monday 09:00 digest"]
+    P -->|Low / Ignore| S["Awareness / collapsed list"]
+    Q --> T["Reviewer feedback → next rules version"]
+    R --> T
+  end

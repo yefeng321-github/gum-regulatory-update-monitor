@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+body { font-family: "Helvetica", "Arial", sans-serif; font-size: 8.1pt; line-height: 1.27; color: #111827; }
+h1 { font-size: 14pt; margin: 0 0 0.8mm 0; letter-spacing: -0.2pt; }
+.sub { color: #6b7280; font-size: 7.8pt; margin-bottom: 3mm; }
+h2 { font-size: 9.6pt; margin: 2.8mm 0 1mm 0; padding-bottom: 0.6mm; border-bottom: 0.6pt solid #cbd5e1; color: #0f172a; }
+h3 { font-size: 8.4pt; margin: 1.8mm 0 0.6mm 0; color: #0f172a; }
+p { margin: 0 0 1.1mm 0; }
+ul { margin: 0 0 1.1mm 0; padding-left: 4mm; }
+li { margin-bottom: 0.5mm; }
+table { border-collapse: collapse; width: 100%; margin: 0.6mm 0 2mm 0; }
+th, td { border: 0.4pt solid #cbd5e1; padding: 0.7mm 1.1mm; vertical-align: top; text-align: left; font-size: 7.4pt; }
+th { background: #f1f5f9; font-weight: bold; }
+.kpi { font-variant-numeric: tabular-nums; }
+.note { color: #475569; font-size: 7.1pt; }
+b { font-weight: bold; }
+.small { font-size: 7.2pt; }
+</style></head>
+<body>
+
+<h1>Regulatory Update Monitor — Product Requirements Document</h1>
+<div class="sub">GUM · Department of Efficiency (DoE) · Prepared by Wu Shaobin · 22 December 2026 · v1.0 · Public data only</div>
+
+<p><b>In one sentence:</b> build a tool that watches the four regulators for new announcements, summarises each one and tells GUM what it means for our business — with a person checking the result before anything reaches a client.</p>
+
+<h2>1. Users and the current process</h2>
+<p>GUM advises 900+ corporate clients on MPF, ORSO, employee benefits, insurance and Macau operations. Four groups need regulatory news, for different reasons:</p>
+<table>
+<tr><th>User</th><th>What they need</th><th>What they do today</th></tr>
+<tr><td><b>Consultants</b> (primary)</td><td>Advise clients quickly when rules change</td><td>Visit regulator sites when a client asks, or when they remember</td></tr>
+<tr><td><b>Compliance</b></td><td>Make sure GUM itself follows new rules</td><td>Read circulars and guidelines that seem relevant; rely on personal memory</td></tr>
+<tr><td><b>Management</b></td><td>See the big changes and their business impact</td><td>Receive forwarded links ad hoc</td></tr>
+<tr><td><b>Marketing &amp; research</b></td><td>Turn updates into client communications, seminars, reports</td><td>Scan for usable hooks</td></tr>
+</table>
+<p><b>Current process (inferred).</b> A staff member opens the IA, MPFA, SFC and AMCM websites by hand, skims the lists, opens items that look relevant, decides subjectively whether GUM or clients care, and forwards links by email/Teams. Nobody owns a checklist; coverage depends on memory and calendars. The main failure modes are <b>missed updates</b> and <b>late notice</b>, not wrong decisions.</p>
+<p><b>Time today (assumption A1, verified below).</b> 4 sites × 15 min every Monday + 20 min follow-up reading + a 35-min deep read every second week ≈ <b>97.5 min per week ≈ 7.0 h per month</b>. The benchmark title says ~8 h per task; our tool targets the recurring weekly cost.</p>
+
+<h2>2. Sources</h2>
+<p>We watch the public pages that actually publish each regulator’s announcements, using their own public APIs/RSS where offered (v0.2 covers <b>4 of 4</b> sources):</p>
+<table>
+<tr><th>Regulator</th><th>Page / endpoint we watch</th><th>Why this page</th></tr>
+<tr><td><b>MPFA</b></td><td>Press releases JSON API (current + previous year)</td><td>Press releases carry scheme rules, portability, eMPF and member measures; the API returns the full list with dates and links</td></tr>
+<tr><td><b>SFC</b></td><td>3 official RSS feeds (Circulars, Consultations, Press releases) + Policy statements table</td><td>Circulars bind licensed corporations (incl. MPF fund managers); consultations shape the fund regime</td></tr>
+<tr><td><b>IA</b></td><td>Official RSS <code>rss_news_en.xml</code> (fallback <code>rss_news_sc.xml</code>)</td><td>Insurance intermediaries and product rules — the pages are Cloudflare-protected, the RSS is the publication surface given to the public</td></tr>
+<tr><td><b>AMCM</b></td><td><code>cms/news</code> JSON API: press releases (<code>gap</code>) + notices (<code>notice</code>)</td><td>Macau insurance and pension rules; the API is what the page itself loads</td></tr>
+</table>
+<p class="note"><b>What we deliberately do not do:</b> no login, no challenge bypass, no scraping of anything that is not public. IA HTML pages return 403 to scripted clients; the RSS they publish is used instead and the digest records which feed answered.</p>
+
+<h2>3. Relevance — what counts and what can be ignored</h2>
+<p>An update is <b>relevant</b> when it could change what GUM or a client must do, what we advise, or what a product costs. Everything else is routine. The label is computed from the <b>title only</b> (auditable; a body reading pass is Phase 2):</p>
+<table>
+<tr><th>Signal (examples)</th><th>Why it matters</th></tr>
+<tr><td>Rule changes: consultation, code/regime change, guideline, requirement, circular, framework</td><td>Changes obligations or the shape of advice</td></tr>
+<tr><td>High stakes: fee / levy, portability, early withdrawal, statutory audit, court ruling, enhanced measures</td><td>Direct cost or member-facing change</td></tr>
+<tr><td>Conduct: safeguarding client assets / information, data breach, cybersecurity, suspicious-transaction monitoring, AML/CFT</td><td>Compliance exposure for GUM and its trustees/insurers</td></tr>
+<tr><td>Enforcement: disciplined, ban, inspection findings, fine</td><td>Supervisory expectations and precedent</td></tr>
+<tr><td>Scam warnings (scam, fraud, phishing, 警惕/慎防/詐騙)</td><td>Client communications; low unless Macau-specific</td></tr>
+</table>
+<p><b>Ignored by design (routine):</b> conferences, forums, seminars, speeches, ceremonies, awards; annual reports, statistical digests and provisional data releases; appointments, elections, blogs; system maintenance; payment-system-only news; and <b>SFC virtual-asset-only</b> items (outside GUM’s MPF/ORSO/benefits lines unless addressed to intermediaries).</p>
+
+<h2>4. Summary format</h2>
+<p>Every relevant item carries, in the digest and in <code>alerts.json</code>:</p>
+<ul>
+<li><b>Source · date · category</b> and a clickable link to the official page (kept for every item).</li>
+<li><b>Impact badge + one-line rating reason</b> (e.g. <i>High — MPF full portability; commencement date</i>).</li>
+<li><b>What it means</b>: a one-sentence plain-English meaning (impact + business-line implication), plus one recommended action.</li>
+<li><b>Business line chip(s)</b>: MPF / ORSO / Insurance &amp; benefits / Macau. An item may carry two (e.g. the joint HKMA/SFC/IA/MPFA scam warning).</li>
+<li><b>Audit fields</b>: <code>rules_version</code>, <code>run_at</code>, matched signals, and the score.</li>
+</ul>
+<p><b>Length:</b> 1 sentence of meaning + 1 sentence of “why” + 1 line of action per item; High items are allowed one extra line. A digest of ~60 items fits in one scrollable page (highest impact first). Chinese-only AMCM titles get an English gloss from a term map and are marked “no official English title”.</p>
+
+<h2>5. Impact rules — business line and urgency</h2>
+<p><b>Business line</b> (first match wins): MPFA → MPF unless the text says ORSO/occupational retirement → <b>ORSO</b>; SFC → <b>MPF</b> (fund-manager circulars affect MPF schemes); IA → <b>Insurance &amp; benefits</b>; AMCM → <b>Macau</b> (Macau clients only).</p>
+<p><b>Urgency</b> is a score. Each signal group counts once per item; “high stakes” counts per distinct term (capped at 8) because two independent high-stakes terms mean a stronger signal:</p>
+<table>
+<tr><th>Group</th><th>Weight</th><th>Meaning</th></tr>
+<tr><td>Rule change</td><td>3</td><td>consultation / code / guideline / requirement / circular / framework</td></tr>
+<tr><td>High stakes (per term, cap 8)</td><td>4 each</td><td>fee or levy · portability · early withdrawal · statutory audit · court ruling · enhanced measures</td></tr>
+<tr><td>Conduct</td><td>2</td><td>safeguarding · data breach · cybersecurity · suspicious transactions · AML/CFT</td></tr>
+<tr><td>Enforcement</td><td>2</td><td>disciplined · bans · inspection findings · fine</td></tr>
+<tr><td>Scam warning</td><td>1</td><td>scam / fraud / phishing / warning</td></tr>
+<tr><td>Timeline</td><td>2</td><td>commence · in force · effective · deadline</td></tr>
+</table>
+<p><b>Thresholds:</b> score 0 → <b>Ignore</b>; 1–2 → <b>Low</b> (awareness); 3–5 → <b>Medium</b> (read before the next client conversation); 6+ → <b>High</b> (changes what GUM or clients must do — review this week). An operational circular (portal migration, access management) is capped at Low. A routine item is ignored unless its text carries a high-stakes signal.</p>
+<p class="note"><b>Why rules-first, not AI-first:</b> the judgement must be explainable, re-runnable and auditable line by line. AI (an LLM re-read of the body text) is reserved for Phase 2, where it can override a rule only with a recorded reason — the rule verdict is always kept.</p>
+
+<h2>6. Alert rules — who, how, how quickly</h2>
+<table>
+<tr><th>Level</th><th>Who is told</th><th>How</th><th>How quickly</th></tr>
+<tr><td><b>High</b></td><td>Consultants + Compliance + Management</td><td>Digest email (High at top) + Teams message; link to the source item</td><td>Within 1 hour of the daily 08:30 HK run; phone/Teams call if the item has a deadline inside 72 h</td></tr>
+<tr><td><b>Medium</b></td><td>Consultants + Compliance</td><td>Digest email (Monday 09:00) + Teams post</td><td>Same day as the Monday digest</td></tr>
+<tr><td><b>Low</b></td><td>Consultants (optional reading)</td><td>Collapsed section of the digest</td><td>Weekly digest only</td></tr>
+<tr><td><b>Ignore</b></td><td>Nobody</td><td>Collapsed “ignored” list (kept for audit, not pushed)</td><td>Never</td></tr>
+</table>
+<p><b>Daily check 08:30 HK</b> (4 sources, parallel, ~30 s); digest generated on the same run. If a source fails, the digest shows a red <b>Source health warning</b> naming the source and error, and the owner gets an immediate Teams alert — a failed source must never look like “no news”.</p>
+
+<h2>7. Success measures, risks and human checks</h2>
+<h3>Success measures</h3>
+<table>
+<tr><th>Measure</th><th>Target</th><th>How measured</th></tr>
+<tr><td>High recall</td><td>≥ 95%</td><td>Backtest vs gold set (90 days, 62 items)</td></tr>
+<tr><td>False alarms (Ignored → High/Medium)</td><td>≤ 3 per quarter</td><td>Backtest + weekly reviewer spot-check</td></tr>
+<tr><td>Time to notice a High update</td><td>≤ 24 h (from publication)</td><td>Digest timestamp vs source date</td></tr>
+<tr><td>Time saved</td><td>≥ 60% of weekly reading time</td><td>Measured after 4 weeks; baseline 97.5 min/week</td></tr>
+<tr><td>Source coverage</td><td>4 / 4 healthy each run</td><td><code>stats.source_health</code> in every run</td></tr>
+</table>
+<h3>Backtest result (this version, 90 days to 22 Dec 2026)</h3>
+<p class="small">62 in-window items (61 after merging one cross-source duplicate). <b>4-class accuracy 58/62 = 93.5%.</b> <b>High: recall 3/3 = 100%, precision 3/3 = 100%.</b> <b>Actionable (High+Medium): triage recall 16/16 = 100%, strict recall 16/16 = 100%, actionable precision 16/16 = 100%.</b> Zero severe misses, zero false alarms. The only 4 mismatches are gold <i>Low</i> items the tool ranks <i>Ignore</i> (four low-signal SFC/IA items). <b>Limitation, stated openly:</b> one reviewer labelled the gold set (3 High, 13 Medium, 12 Low, 34 Ignore) and the same window was used to tune the keyword weights — this is calibration, not validation. A second labeller and a held-out window are Phase 2.</p>
+<p class="note"><b>Prototype as delivered (declaration = implementation):</b> <code>monitor.py</code> with four adapters (MPFA JSON, SFC 3 RSS + policy table, IA RSS, AMCM JSON), rules-first scoring with matched signals per item, template summaries + Chinese gloss map, cross-source de-duplication, <code>source_health</code> with a failure banner, 12 smoke tests, and <code>backtest.py</code> over 62 hand-labelled items. Every item in <code>alerts.json</code> carries <code>rules_version</code>, <code>run_at</code>, <code>score</code>, <code>signals</code>, <code>impact_reason</code>, <code>summary</code> and <code>action</code>; the failure path was tested by corrupting a source entry in a copy of the snapshot.</p>
+<h3>Risks and human checks</h3>
+<table>
+<tr><th>Risk</th><th>Mitigation</th><th>Where a person checks</th></tr>
+<tr><td>AI/rule mislabels a High item as Low</td><td>Score thresholds + daily source-health; High list reviewed weekly</td><td><b>Weekly 30-min review</b>: High + Medium titles read by a person before any client communication</td></tr>
+<tr><td>Regulator changes page/API</td><td>One adapter per source; <code>source_health</code> + red banner; no silent zero</td><td>Reviewer sees the failed source in the digest and opens the page manually (link shown)</td></tr>
+<tr><td>False alarm wastes time</td><td>Scam warnings capped at Low; operational circulars capped at Low</td><td>Any High can be demoted by the reviewer; demotions feed the next rules version</td></tr>
+<tr><td>Fake/duplicate item</td><td>De-duplicate by normalised headline; every item links to the official URL</td><td>Reviewer opens the official page before forwarding</td></tr>
+<tr><td>Over-trust in the tool</td><td>Digest says “rules-first”; Low/Medium never jump straight to external use</td><td>Consultant who sends anything to a client stays accountable for it</td></tr>
+</table>
+
+<h2>8. Assumptions (to verify with the DoE)</h2>
+<table>
+<tr><th>#</th><th>Assumption</th><th>How to check</th><th>If wrong</th></tr>
+<tr><td>A1</td><td>Staff spend ~97.5 min/week on manual scanning (15 min/site, 20 min follow-up, 35 min deep read fortnightly)</td><td>Time one consultant for two weeks (self-report)</td><td>Only the time-saved number changes; the tool still saves the reading</td></tr>
+<tr><td>A2</td><td>One “owner” runs the daily check and does the 30-min weekly review</td><td>Ask DoE who owns it</td><td>Assign to a named consultant; digest is shareable by link</td></tr>
+<tr><td>A3</td><td>Weekly digest on Monday 09:00 + immediate High is the right cadence</td><td>Ask DoE/compliance expectation</td><td>Change the schedule; the tool runs the same</td></tr>
+<tr><td>A4</td><td>Title keywords are a sufficient proxy for relevance</td><td>Compare tool labels with 20 random items read by a consultant</td><td>Add a body-text LLM re-read (Phase 2)</td></tr>
+<tr><td>A5</td><td>Macau items matter only to clients with Macau staff</td><td>Ask the Macau client list</td><td>Raise Macau priority for specific client groups</td></tr>
+<tr><td>A6</td><td>SFC virtual-asset-only items can be ignored</td><td>Confirm with Compliance</td><td>Add a VA watch list with Low impact</td></tr>
+<tr><td>A7</td><td>One reviewer is enough for the 90-day gold set</td><td>Ask a second person to label 20 items; compare</td><td>Publish inter-rater agreement; adjust thresholds</td></tr>
+<tr><td>A8</td><td>Public pages/APIs are stable enough for a daily poll</td><td>Run for 2 weeks; watch <code>source_health</code></td><td>Fallback to manual link + manual-check banner</td></tr>
+</table>
+
+<h2>9. Phasing &amp; open questions</h2>
+<p><b>v0.2 (this submission):</b> 4/4 sources, rules-first classification, digest, audit fields, source health, backtest, 12 tests. <b>Phase 2:</b> body-text LLM re-read with reason; email/Teams delivery; second labeller; alert owner routing; dashboard for management. <b>Open questions for GUM:</b> (1) who owns the daily run and the weekly review? (2) should High reach clients directly, or always through a consultant? (3) is Macau in scope for all clients or only Macau-operations clients? (4) what is the acceptable false-alarm budget per quarter? (5) which channel is preferred — email, Teams, or a shared page? (6) should SFC virtual-asset items be tracked at all (0/1)? (7) who can approve a rules-version change? (8) is an LLM allowed to override a rule — and if so, who signs off?</p>
+<p class="note"><b>File map:</b> <code>01_PRD_Regulatory_Update_Monitor.pdf</code> (this) · <code>02_Flowcharts_AsIs_vs_ToBe.pdf</code> · <code>03_AI_Prompt_Log</code> · <code>04_WIP_Log</code> · <code>05_Assumptions_List</code> · <code>06_Time_Saved_Estimate</code> · <code>07_Sample_Alert_Digest.html</code> · <code>08_numbers.json</code> · prototype in <code>prototype/</code>.</p>
+
+</body></html>

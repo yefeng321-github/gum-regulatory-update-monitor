@@ -6,14 +6,14 @@
   "as_of": "2026-12-22",
   "window_days": 90,
   "window_start": "2026-09-23",
-  "run_at": "2026-12-22 15:30:56",
-  "mode": "live"
+  "run_at": "2026-12-22 16:18:43",
+  "mode": "offline_snapshot"
  },
  "stats": {
   "as_of": "2026-12-22",
   "window_start": "2026-09-23",
   "window_days": 90,
-  "generated_at": "2026-12-22 15:30:56",
+  "generated_at": "2026-12-22 16:18:43",
   "rules_version": "rules-2026.12.22-v0.2.0",
   "fetched_total": 829,
   "in_window_total": 62,
@@ -63,36 +63,48 @@
     "http": 200,
     "items_fetched": 95,
     "error": null,
-    "checked_at": "2026-12-22 15:30:57",
+    "checked_at": "2026-12-22 15:20:56",
     "page": "https://www.mpfa.org.hk/en/info-centre/press-releases",
-    "note": "official press-release JSON API; years fetched: 2026, 2025"
+    "note": "official press-release JSON API; years fetched: 2026, 2025",
+    "elapsed_s": 1.6,
+    "mode": "offline_snapshot",
+    "snapshot_fetched_at": "2026-12-22 15:21:16"
    },
    "SFC": {
     "status": "ok",
     "http": 200,
     "items_fetched": 58,
     "error": null,
-    "checked_at": "2026-12-22 15:31:01",
+    "checked_at": "2026-12-22 15:21:03",
     "page": "SFC RSS feeds (3) + policy-statements table",
-    "note": "RSS feeds ok: 3/3; policy-statement rows: 42; total unique items: 58"
+    "note": "RSS feeds ok: 3/3; policy-statement rows: 42; total unique items: 58",
+    "elapsed_s": 8.6,
+    "mode": "offline_snapshot",
+    "snapshot_fetched_at": "2026-12-22 15:21:16"
    },
    "IA": {
     "status": "ok",
     "http": 200,
     "items_fetched": 476,
     "error": null,
-    "checked_at": "2026-12-22 15:30:59",
+    "checked_at": "2026-12-22 15:20:56",
     "page": "https://www.ia.org.hk/en/rss/rss_news_en.xml",
-    "note": "official RSS feed (rss_news_en.xml); 476 items from 2015-12-28 to 2026-12-09"
+    "note": "official RSS feed (rss_news_en.xml); 476 items from 2015-12-28 to 2026-12-09",
+    "elapsed_s": 1.4,
+    "mode": "offline_snapshot",
+    "snapshot_fetched_at": "2026-12-22 15:21:16"
    },
    "AMCM": {
     "status": "ok",
     "http": 200,
     "items_fetched": 200,
     "error": null,
-    "checked_at": "2026-12-22 15:31:31",
+    "checked_at": "2026-12-22 15:21:16",
     "page": "https://www.amcm.gov.mo/api/v1.0/cms/news",
-    "note": "cms/news JSON API; categories gap(新聞發佈)+notice(通知公告)"
+    "note": "cms/news JSON API; categories gap(新聞發佈)+notice(通知公告)",
+    "elapsed_s": 21.0,
+    "mode": "offline_snapshot",
+    "snapshot_fetched_at": "2026-12-22 15:21:16"
    }
   }
  },
@@ -122,7 +134,7 @@
    "action": "Review this week and brief affected clients.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "2edd636b81",
@@ -149,7 +161,7 @@
    "action": "Review this week and brief affected clients.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "70620d8d84",
@@ -177,7 +189,7 @@
    "action": "Review this week and brief affected clients.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "471d11d9ab",
@@ -205,7 +217,7 @@
    "action": "Read before the next client conversation or team check-in.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "ba6ca7c4cd",
@@ -233,7 +245,7 @@
    "action": "Read before the next client conversation or team check-in.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "b0111c225a",
@@ -260,7 +272,7 @@
    "action": "Read before the next client conversation or team check-in.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "a8f52b6ffd",
@@ -287,7 +299,7 @@
    "action": "Read before the next client conversation or team check-in.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "a8e977e5fa",
@@ -313,7 +325,7 @@
    "action": "Read before the next client conversation or team check-in.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "70017a5cf6",
@@ -340,7 +352,7 @@
    "action": "Read before the next client conversation or team check-in.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56",
+   "run_at": "2026-12-22 16:18:43",
    "also_sources": [
     "IA"
    ]
@@ -370,7 +382,7 @@
    "action": "Read before the next client conversation or team check-in.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56",
+   "run_at": "2026-12-22 16:18:43",
    "duplicate_of": "70017a5cf6"
   },
   {
@@ -398,7 +410,7 @@
    "action": "Read before the next client conversation or team check-in.",
    "summary_method": "glossary (zh->en term map)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "befa0b8a2e",
@@ -424,7 +436,7 @@
    "action": "Read before the next client conversation or team check-in.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "65ae7146c0",
@@ -450,7 +462,7 @@
    "action": "Read before the next client conversation or team check-in.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "27d24bafe8",
@@ -477,7 +489,7 @@
    "action": "Read before the next client conversation or team check-in.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "c5d56b1558",
@@ -503,7 +515,7 @@
    "action": "Read before the next client conversation or team check-in.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "a34abd1cfe",
@@ -531,7 +543,7 @@
    "action": "Read before the next client conversation or team check-in.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "289833a5e6",
@@ -557,7 +569,7 @@
    "action": "Awareness only — no action needed.",
    "summary_method": "glossary (zh->en term map)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "500071f59e",
@@ -583,7 +595,7 @@
    "action": "Awareness only — no action needed.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "1b13594b8e",
@@ -609,7 +621,7 @@
    "action": "Awareness only — no action needed.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "36349afe32",
@@ -635,7 +647,7 @@
    "action": "Awareness only — no action needed.",
    "summary_method": "glossary (zh->en term map)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "eb2c2a95a4",
@@ -661,7 +673,7 @@
    "action": "Awareness only — no action needed.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "72d107ee0f",
@@ -687,7 +699,7 @@
    "action": "Awareness only — no action needed.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "983dc88736",
@@ -713,7 +725,7 @@
    "action": "Awareness only — no action needed.",
    "summary_method": "glossary (zh->en term map)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "4d326f05f5",
@@ -739,7 +751,7 @@
    "action": "Awareness only — no action needed.",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "a41e6bbeaf",
@@ -761,7 +773,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "8b7cf2f414",
@@ -783,7 +795,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "a4b72007bb",
@@ -807,7 +819,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "fac4b4660f",
@@ -829,7 +841,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "0b1af8100a",
@@ -851,7 +863,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "a4546d8033",
@@ -873,7 +885,7 @@
    "action": "",
    "summary_method": "glossary (zh->en term map)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "a4546d8033",
@@ -897,7 +909,7 @@
    "action": "",
    "summary_method": "glossary (zh->en term map)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "a4546d8033",
@@ -921,7 +933,7 @@
    "action": "",
    "summary_method": "glossary (zh->en term map)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "a4546d8033",
@@ -945,7 +957,7 @@
    "action": "",
    "summary_method": "glossary (zh->en term map)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "6c5a0c3c33",
@@ -967,7 +979,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "0a43c80f6d",
@@ -989,7 +1001,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "acff8aa303",
@@ -1011,7 +1023,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "2e9ac2e654",
@@ -1033,7 +1045,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "487ca88a33",
@@ -1055,7 +1067,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "9bc115ae9b",
@@ -1079,7 +1091,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "ddddf581ad",
@@ -1101,7 +1113,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "13332f5785",
@@ -1123,7 +1135,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "f473beb107",
@@ -1145,7 +1157,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "73ce11108f",
@@ -1169,7 +1181,7 @@
    "action": "",
    "summary_method": "glossary (zh->en term map)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "95604d5053",
@@ -1193,7 +1205,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "7ea2a88cac",
@@ -1215,7 +1227,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "0ff021c526",
@@ -1237,7 +1249,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "8f95fb12af",
@@ -1259,7 +1271,7 @@
    "action": "",
    "summary_method": "glossary (zh->en term map)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "d339adb87f",
@@ -1281,7 +1293,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "1bbd262253",
@@ -1303,7 +1315,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "0295f18aa5",
@@ -1325,7 +1337,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "7e64eb68f2",
@@ -1347,7 +1359,7 @@
    "action": "",
    "summary_method": "glossary (zh->en term map)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "7e64eb68f2",
@@ -1369,7 +1381,7 @@
    "action": "",
    "summary_method": "glossary (zh->en term map)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "b5cbd53aa2",
@@ -1391,7 +1403,7 @@
    "action": "",
    "summary_method": "glossary (zh->en term map)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "c689e86772",
@@ -1413,7 +1425,7 @@
    "action": "",
    "summary_method": "glossary (zh->en term map)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "c7634dcb41",
@@ -1437,7 +1449,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "1f890342eb",
@@ -1461,7 +1473,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "c574c30f0d",
@@ -1485,7 +1497,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "afaa2b8977",
@@ -1507,7 +1519,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "b5817fca29",
@@ -1529,7 +1541,7 @@
    "action": "",
    "summary_method": "glossary (zh->en term map)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "bf62cdc51f",
@@ -1551,7 +1563,7 @@
    "action": "",
    "summary_method": "template (rules-first)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "1751a72dbb",
@@ -1575,7 +1587,7 @@
    "action": "",
    "summary_method": "glossary (zh->en term map)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   },
   {
    "id": "1751a72dbb",
@@ -1599,7 +1611,7 @@
    "action": "",
    "summary_method": "glossary (zh->en term map)",
    "rules_version": "rules-2026.12.22-v0.2.0",
-   "run_at": "2026-12-22 15:30:56"
+   "run_at": "2026-12-22 16:18:43"
   }
  ]
 }

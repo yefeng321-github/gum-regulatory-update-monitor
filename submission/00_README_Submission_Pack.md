@@ -63,28 +63,3 @@ Extra: `09_Backtest_Report.md` / `09_Backtest_Metrics.json` (same numbers as PRD
 6. Should SFC virtual-asset-only items be tracked at all?
 7. Who can approve a rules-version change, and is an LLM allowed to override a rule?
 8. What body-text fields would Compliance want quoted in the digest?
-
-## Before you hit send — 5 checks
-
-- [ ] Open `07_Sample_Alert_Digest.html` in a browser (private window) — it is the piece they click first.
-- [ ] Links are filled in: GitHub repo + online digest (this README and the email).
-- [x] GitHub Pages is live — the digest renders as a web page: `https://yefeng321-github.github.io/gum-regulatory-update-monitor/submission/07_Sample_Alert_Digest.html`.
-- [ ] Confirm attachments: ZIP + Employment Application Form + signed Declaration Form + supporting documents.
-- [ ] Read the PRD once aloud: the tone is "candidate proposing", not "report on GUM".
-- [ ] Email before the deadline: 12:00 HKT, 23 Dec 2026 — to Rachel Tse.
-
-## Email draft
-
-> Subject: GUM AI PM take-home assignment — Regulatory Update Monitor — Wu Shaobin
->
-> Dear Rachel,
->
-> Please find enclosed my submission for the Regulatory Update Monitor assignment: PRD, flowcharts, prompt log,
-> WIP log, assumptions list, a runnable prototype (4 regulators covered), a sample alert digest, and a one-page
-> time-saved estimate. The Employment Application Form, signed Declaration Form and supporting documents are
-> attached separately as requested.
->
-> Repo: https://github.com/yefeng321-github/gum-regulatory-update-monitor · Sample digest (live web page): https://yefeng321-github.github.io/gum-regulatory-update-monitor/submission/07_Sample_Alert_Digest.html · ZIP: `GUM_Submission_WuShaobin_20261222.zip`
->
-> Kind regards,
-> Wu Shaobin

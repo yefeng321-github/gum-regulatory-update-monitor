@@ -455,8 +455,9 @@ Extra: `09_Backtest_Report.md` / `09_Backtest_Metrics.json` (same numbers as PRD
 | Live run (4 sources, ~30 s) | `cd prototype && python monitor.py` |
 | Backtest | `cd prototype && python backtest.py` |
 | Tests | `cd prototype && python tests/test_pipeline.py` |
-| GitHub repository | `<<ADD BEFORE SEND: https://github.com/<you>/gum-regulatory-update-monitor>>` |
-| 2–3 min screen recording | `<<ADD BEFORE SEND: video link or path inside ZIP>>` |
+| GitHub repository | https://github.com/yefeng321-github/gum-regulatory-update-monitor |
+| Sample digest (online, rendered) | https://yefeng321-github.github.io/gum-regulatory-update-monitor/submission/07_Sample_Alert_Digest.html |
+| Sample digest (source, GitHub) | https://github.com/yefeng321-github/gum-regulatory-update-monitor/blob/main/submission/07_Sample_Alert_Digest.html |
 
 ## The 20-minute demo flow (used at the interview — not recorded)
 
@@ -479,30 +480,6 @@ Extra: `09_Backtest_Report.md` / `09_Backtest_Metrics.json` (same numbers as PRD
 6. Should SFC virtual-asset-only items be tracked at all?
 7. Who can approve a rules-version change, and is an LLM allowed to override a rule?
 8. What body-text fields would Compliance want quoted in the digest?
-
-## Before you hit send — 5 checks
-
-- [ ] Open `07_Sample_Alert_Digest.html` in a browser (private window) — it is the piece they click first.
-- [ ] Replace the 2 `<<ADD BEFORE SEND>>` links (repo + recording) in this README and in the email.
-- [ ] Confirm attachments: ZIP + Employment Application Form + signed Declaration Form + supporting documents.
-- [ ] Read the PRD once aloud: the tone is "candidate proposing", not "report on GUM".
-- [ ] Email before the deadline: 12:00 HKT, 23 Dec 2026 — to Rachel Tse.
-
-## Email draft
-
-> Subject: GUM AI PM take-home assignment — Regulatory Update Monitor — Wu Shaobin
->
-> Dear Rachel,
->
-> Please find enclosed my submission for the Regulatory Update Monitor assignment: PRD, flowcharts, prompt log,
-> WIP log, assumptions list, a runnable prototype (4 regulators covered), a sample alert digest, and a one-page
-> time-saved estimate. The Employment Application Form, signed Declaration Form and supporting documents are
-> attached separately as requested.
->
-> Repo: `<<GitHub URL>>` · Demo recording: `<<video URL>>` · ZIP: `GUM_Submission_WuShaobin_20261222.zip`
->
-> Kind regards,
-> Wu Shaobin
 """
     out = SUB / "00_README_Submission_Pack.md"
     out.write_text(text, encoding="utf-8")
